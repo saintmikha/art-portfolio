@@ -1,9 +1,3 @@
-// =========================================================
-// ELLETHESAINT — MESSAGE FORM
-// Draws each message as an image and sends it to a
-// Cloudflare Worker, which delivers it to Discord.
-// =========================================================
-
 const MESSAGE_ENDPOINT = "https://elle-message-relay.ellethesaint.workers.dev";
 
 const MAX_PER_HOUR = 5;        // per visitor's browser
@@ -216,7 +210,7 @@ messageForm.addEventListener("submit", async (event) => {
     if (messageForm.elements.website.value) return;
 
     if (!MESSAGE_ENDPOINT) {
-        showStatus("The message system isn't set up yet. Please check back later.");
+        showStatus("The message form isn't connected yet. Please check back later.");
         return;
     }
 
