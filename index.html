@@ -25,6 +25,41 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="portfolio.css">
 
+    <style>
+        /* Icons that replace text symbols (iPad/iPhone turn symbols into emojis) */
+        .icon {
+            display: inline-block;
+            width: 1.1em;
+            height: 1.1em;
+            vertical-align: -0.14em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            overflow: visible;
+        }
+
+        /* the glossy button arrows used a text-shadow, which icons ignore */
+        .button-arrow .icon,
+        .message-submit-arrow .icon {
+            filter:
+                drop-shadow(0 1px 1px rgba(255,255,255,.8))
+                drop-shadow(0 2px 2px rgba(0,0,0,.45));
+        }
+
+        /* big decorative symbols: thinner lines, slightly smaller */
+        .hero-decoration .icon,
+        .contact-orbit .icon,
+        .about-decoration .icon,
+        .message-decoration .icon {
+            width: .8em;
+            height: .8em;
+            vertical-align: middle;
+            stroke-width: 1.5;
+        }
+    </style>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -32,6 +67,18 @@
 </head>
 
 <body>
+
+    <!-- ICONS -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="i-asterisk" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.8 5.2 4.8 9.2 10 10-5.2.8-9.2 4.8-10 10-.8-5.2-4.8-9.2-10-10 5.2-.8 9.2-4.8 10-10z"/></symbol>
+        <symbol id="i-registered" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 16.5v-9h3a2.3 2.3 0 0 1 0 4.6h-3M12.5 12.1l3 4.4"/></symbol>
+        <symbol id="i-copyright" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.6a3.6 3.6 0 1 0 0 4.8"/></symbol>
+    </svg>
 
     <!-- BACKGROUND -->
     <div class="background-effects">
@@ -71,7 +118,7 @@
             <a href="#portfolio" class="nav-link">PORTFOLIO</a>
             <a href="#about" class="nav-link">ABOUT</a>
             <a href="#contact" class="nav-link nav-contact">
-                CONTACT <span>↗</span>
+                CONTACT <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
             </a>
         </nav>
 
@@ -89,8 +136,8 @@
                 <span>WELCOME TO MY SITE</span>
             </div>
 
-            <span class="hero-decoration hero-decoration--left">✳</span>
-            <span class="hero-decoration hero-decoration--right">✧</span>
+            <span class="hero-decoration hero-decoration--left"><svg class="icon" aria-hidden="true"><use href="#i-asterisk"/></svg></span>
+            <span class="hero-decoration hero-decoration--right"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
 
             <div class="hero-content">
 
@@ -126,11 +173,11 @@
                     <a href="#portfolio"
                        class="chrome-button chrome-button--template">
                         <span>EXPLORE</span>
-                        <span class="button-arrow">↗</span>
+                        <span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                     <a href="#contact" class="text-button">
-                        GET IN TOUCH <span>→</span>
+                        GET IN TOUCH <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
                     </a>
 
                 </div>
@@ -139,8 +186,8 @@
 
             <div class="hero-bottomline">
                 <span>PORTFOLIO BELOW</span>
-                <span>SCROLL TO EXPLORE ↓</span>
-                <span>© ELLETHESAINT</span>
+                <span>SCROLL TO EXPLORE <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-copyright"/></svg> ELLETHESAINT</span>
             </div>
 
         </section>
@@ -177,7 +224,7 @@
                     <div class="card-content">
                         <span class="card-category">ILLUSTRATION</span>
                         <h3>FANART</h3>
-                        <span class="card-explore">EXPLORE COLLECTION ↗</span>
+                        <span class="card-explore">EXPLORE COLLECTION <svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </div>
 
                 </a>
@@ -194,7 +241,7 @@
                     <div class="card-content">
                         <span class="card-category">CHARACTER DESIGN</span>
                         <h3>ORIGINAL CHARACTERS</h3>
-                        <span class="card-explore">EXPLORE COLLECTION ↗</span>
+                        <span class="card-explore">EXPLORE COLLECTION <svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </div>
 
                 </a>
@@ -211,7 +258,7 @@
                     <div class="card-content">
                         <span class="card-category">POKÉMON ARTWORK</span>
                         <h3>POKÉMON FANARTS</h3>
-                        <span class="card-explore">EXPLORE COLLECTION ↗</span>
+                        <span class="card-explore">EXPLORE COLLECTION <svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </div>
 
                 </a>
@@ -228,7 +275,7 @@
                     <div class="card-content">
                         <span class="card-category">MISCELLANEOUS</span>
                         <h3>OTHER WORKS</h3>
-                        <span class="card-explore">EXPLORE COLLECTION ↗</span>
+                        <span class="card-explore">EXPLORE COLLECTION <svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </div>
 
                 </a>
@@ -256,7 +303,7 @@
                         "
                     >
 
-                    <span>✳</span>
+                    <span><svg class="icon" aria-hidden="true"><use href="#i-asterisk"/></svg></span>
 
                 </div>
 
@@ -280,7 +327,7 @@
                     </p>
 
                     <a href="#contact" class="outline-button">
-                        LET'S CONNECT <span>↗</span>
+                        LET'S CONNECT <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                 </div>
@@ -293,7 +340,7 @@
         <!-- CONTACT -->
         <section class="contact-section" id="contact">
 
-            <div class="contact-orbit">✳</div>
+            <div class="contact-orbit"><svg class="icon" aria-hidden="true"><use href="#i-asterisk"/></svg></div>
 
             <div class="contact-content reveal">
 
@@ -316,7 +363,7 @@
                        target="_blank"
                        rel="noopener noreferrer">
                         <span>TWITTER</span>
-                        <span class="button-arrow">↗</span>
+                        <span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                     <a href="https://x.com/el_jahoda"
@@ -324,7 +371,7 @@
                        target="_blank"
                        rel="noopener noreferrer">
                         <span>GENSHIN TWITTER</span>
-                        <span class="button-arrow">↗</span>
+                        <span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                     <a href="https://discord.com/users/1276188946711183365"
@@ -332,7 +379,7 @@
                        target="_blank"
                        rel="noopener noreferrer">
                         <span>DISCORD</span>
-                        <span class="button-arrow">↗</span>
+                        <span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                     <a href="https://buymeacoffee.com/jahoda"
@@ -340,7 +387,7 @@
                        target="_blank"
                        rel="noopener noreferrer">
                         <span>BUY ME A COFFEE</span>
-                        <span class="button-arrow">↗</span>
+                        <span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                     </a>
 
                 </div>
@@ -355,8 +402,8 @@
 
             <div class="message-panel reveal">
 
-                <div class="message-decoration message-decoration--one">✳</div>
-                <div class="message-decoration message-decoration--two">✧</div>
+                <div class="message-decoration message-decoration--one"><svg class="icon" aria-hidden="true"><use href="#i-asterisk"/></svg></div>
+                <div class="message-decoration message-decoration--two"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></div>
 
                 <div class="message-heading">
 
@@ -446,7 +493,7 @@
 
                         <span class="message-submit-content">
                             <span>SEND MESSAGE</span>
-                            <span class="message-submit-arrow">↗</span>
+                            <span class="message-submit-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></span>
                         </span>
 
                     </button>
@@ -477,13 +524,13 @@
     <footer class="site-footer">
 
         <a href="#home" class="footer-brand">
-            ELLETHESAINT<span>®</span>
+            ELLETHESAINT<span><svg class="icon" aria-hidden="true"><use href="#i-registered"/></svg></span>
         </a>
 
         <p>(C) ELLE - <a href="mailto:el_jahoda@gmail.com">el_jahoda@gmail.com</a></p>
 
         <a href="#home" class="back-to-top">
-            BACK TO TOP ↑
+            BACK TO TOP <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
         </a>
 
     </footer>
